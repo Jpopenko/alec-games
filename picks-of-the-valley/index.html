@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>Picks of the Valley</title>
+<title>Knight of the Valley</title>
 <style>
 html,body{margin:0;height:100%;background:#12261c;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 body{position:fixed;inset:0}
@@ -34,13 +34,13 @@ body{position:fixed;inset:0}
 <canvas id="c" width="160" height="144"></canvas>
 <div id="dpad" class="ctl"><div class="bar h"></div><div class="bar v"></div><div class="hub"></div><div class="ar au"></div><div class="ar ad"></div><div class="ar al"></div><div class="ar arr"></div></div>
 <div id="abtn" class="ctl">A</div>
-<div id="alab">STRUM</div>
+<div id="alab">SLASH</div>
 <script>
 (()=>{
 'use strict';
 const W=160,H=144,PY=16;
 const cv=document.getElementById('c'),cx=cv.getContext('2d');
-const PAL={'0':'#e3efc4','1':'#9fc37b','2':'#4f7f52','3':'#1d3a2c','a':'#e8a33c','r':'#d9583b'};
+const PAL={'0':'#e3efc4','1':'#9fc37b','2':'#4f7f52','3':'#1d3a2c','a':'#e8a33c','r':'#d9583b','m':'#aab6bf'};
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 function spr(rows,flip){const h=rows.length,w=rows[0].length,c=mk(w,h),g=c.getContext('2d');rows.forEach((r,y)=>{for(let x=0;x<w;x++){const k=PAL[r[x]];if(k){g.fillStyle=k;g.fillRect(flip?w-1-x:x,y,1,1)}}});return c}
 
@@ -50,19 +50,19 @@ const HEAD=[
 ".....333333.....",
 "....33333333....",
 "...3333333333...",
-"...3300000033...",
-"...3030000303...",
+"...3333333333...",
 "...3000000003...",
-"....30033003....",
-".....300003....."];
+"...3333333333...",
+"....33333333....",
+".....333333....."];
 const BODY_D=[
-"....32222223....",
-"...3222a22223...",
-"...30222a2203...",
-"...302222a203...",
+"....3mmmmmm3....",
+"...3mmmammmm3...",
+"...30mmmamm03...",
+"...30mmmmam03...",
 "....33333a33...."];
-const P_D=HEAD.concat(BODY_D,[".....32..23.....","......3..33....."]);
-const P_D2=HEAD.concat(BODY_D,[".....32..23.....",".....33..3......"]);
+const P_D=HEAD.concat(BODY_D,[".....3m..m3.....","......3..33....."]);
+const P_D2=HEAD.concat(BODY_D,[".....3m..m3.....",".....33..3......"]);
 const HEADU=[
 "................",
 ".....333333.....",
@@ -74,13 +74,13 @@ const HEADU=[
 "....33333333....",
 ".....333333....."];
 const BODY_U=[
-"....32aaaa23....",
-"...32aa3aa223...",
-"...30aaaaa203...",
-"...302aaa2203...",
+"....3mrrrrm3....",
+"...3mrr3rrmm3...",
+"...30rrrrrm03...",
+"...30mrrrmm03...",
 "....333a3333...."];
-const P_U=HEADU.concat(BODY_U,[".....32..23.....","......3..33....."]);
-const P_U2=HEADU.concat(BODY_U,[".....32..23.....",".....33..3......"]);
+const P_U=HEADU.concat(BODY_U,[".....3m..m3.....","......3..33....."]);
+const P_U2=HEADU.concat(BODY_U,[".....3m..m3.....",".....33..3......"]);
 const P_R=[
 "................",
 "......33333.....",
@@ -91,14 +91,14 @@ const P_R=[
 "....3300000003..",
 ".....330000333..",
 "......30003.....",
-".....3222223....",
-"..aa32222223....",
-".aaa3222002.....",
-".aaa322223......",
-"..a3333333......",
-".....32.23......",
+".....3mmmmm3....",
+"..mm3mmmmmm3....",
+".mmm3mmm00m.....",
+".mmm3mmmm3......",
+"..m3333333......",
+".....3m.m3......",
 ".....33.33......"];
-const P_R2=P_R.slice(0,14).concat(["....32...23.....","....33...33....."]);
+const P_R2=P_R.slice(0,14).concat(["....3m...m3.....","....33...33....."]);
 const TURKEY=[
 "................",
 "..........rr....",
@@ -180,16 +180,16 @@ const BAT2=[
 const PICK=[
 "................",
 "................",
-"................",
 "....33333333....",
 "...3aaaaaaaa3...",
-"...3a00aaaaa3...",
-"...3a0aaaaaa3...",
-"....3aaaaaa3....",
-"....3aaaaaa3....",
-".....3aaaa3.....",
-"......3aa3......",
-".......33.......",
+"..3aaaaaaaaaa3..",
+"..3aa0aaaa0aa3..",
+"..3aaaa33aaaa3..",
+"..3aa0aaaa0aa3..",
+"..3aaaaaaaaaa3..",
+"...3aaaaaaaa3...",
+"....33333333....",
+"................",
 "................"];
 const KEY=[
 "................",
@@ -240,7 +240,7 @@ const ROCK=[
 "................"];
 const HEART=[".rr.rr.","rrrrrrr","rrrrrrr",".rrrrr.","..rrr..","...r..."];
 const HEART0=HEART.map(r=>r.replace(/r/g,'2'));
-const NOTE=["..3..","..33.","..3.3","..3..","333..","333.."];
+const NOTE=["..3..",".3.3.","3...3",".3.3.","..3..","....."];
 const SP={
  d:[spr(P_D),spr(P_D2)],u:[spr(P_U),spr(P_U2)],r:[spr(P_R),spr(P_R2)],l:[spr(P_R,1),spr(P_R2,1)],
  tr:[spr(TURKEY),spr(TURKEY2)],tl:[spr(TURKEY,1),spr(TURKEY2,1)],f:[spr(TOAD),spr(TOAD2)],b:[spr(BAT),spr(BAT2)],
@@ -318,7 +318,7 @@ const R={
 "T.f.ww..fT",
 "T...ww...T",
 "TTTTwwTTTT"],p:[1,1],k:[2,6],e:[['f',2,4],['f',7,6]]},
- '1,1':{n:'MAIN STREET',m:[
+ '1,1':{n:'MARKET SQUARE',m:[
 "RRRR..RRRR",
 "HHHH..HHHH",
 "Tfpppppp.T",
@@ -326,8 +326,8 @@ const R={
 "pppppppppp",
 "T.pppppp.T",
 "T.f.S..f.T",
-"TTTTTTTTTT"],p:[1,6],e:[],s:"WELCOME TO THE VALLEY. GIG AT THE OLD HALL TONIGHT, JUST EAST OF HERE."},
- '2,1':{n:'THE OLD HALL',m:[
+"TTTTTTTTTT"],p:[1,6],e:[],s:"WELCOME TO THE VALLEY. THE KING'S FEAST IS AT THE CASTLE HALL, JUST EAST OF HERE."},
+ '2,1':{n:'THE CASTLE HALL',m:[
 "TTRRRRRRTT",
 "T.HHHHHH.T",
 "T.HHHDHH.T",
@@ -335,7 +335,7 @@ const R={
 "....pp..fT",
 "T...pp.S.T",
 "Tf......fT",
-"TTTTTTTTTT"],e:[],s:"TONIGHT: ALEC, LIVE. FIVE PICKS OR NO SHOW."}
+"TTTTTTTTTT"],e:[],s:"TONIGHT: SIR ALEC IS KNIGHTED. FIVE SEALS OR NO CEREMONY."}
 };
 const SOLID='TrwWRHDCSX';
 const NPICK=5;
@@ -345,7 +345,7 @@ let AC=null;
 function au(){try{if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(A)AC=new A()}if(AC&&AC.state==='suspended')AC.resume()}catch(e){}}
 function tone(f,d,type,v,w){if(!AC)return;try{const t=AC.currentTime+(w||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v||.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.03)}catch(e){}}
 const SFX={
- strum:()=>[196,247,294,392].forEach((f,i)=>tone(f,.4,'triangle',.08,i*.025)),
+ strum:()=>{tone(1300,.05,'square',.07);tone(950,.09,'square',.06,.03);tone(260,.14,'sawtooth',.05,.03)},
  pick:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.12,'square',.035,i*.07)),
  hurt:()=>{tone(150,.15,'sawtooth',.06);tone(90,.25,'square',.05,.06)},
  gate:()=>{tone(330,.1,'square',.04);tone(440,.2,'square',.04,.1)},
@@ -359,9 +359,9 @@ const S={scene:'title',t:0};
 let ents=[],parts=[],msgQ=[],msg=null,msgT=0,toast='',toastT=0,scroll=null,ring=0,strums=0;
 function reset(){Object.assign(S,{scene:'play',t:0,rx:1,ry:1,x:56,y:52,face:'d',hp:3,max:3,picks:0,got:{},hasKey:false,keyGot:false,gate:false,inv:0,kb:0,kvx:0,kvy:0,cool:0,anim:0,moving:false,time:0,bump:null,entry:{x:56,y:52}});
  ents=[];parts=[];msgQ=[];msg=null;scroll=null;ring=0;spawn();
- say("YOUR FIVE GUITAR PICKS GOT SCATTERED ALL OVER THE VALLEY. FIND THEM BEFORE TONIGHT'S GIG AT THE OLD HALL!");
- say("MOVE WITH THE PAD OR ARROWS. PRESS A TO STRUM: IT STUNS ANY CRITTER CLOSE BY.");
- toastIt('MAIN STREET')}
+ say("FIVE ROYAL SEALS WERE SCATTERED ACROSS THE VALLEY. FIND THEM ALL BEFORE TONIGHT'S CEREMONY AT THE CASTLE HALL!");
+ say("MOVE WITH THE PAD OR ARROWS. PRESS A TO SLASH: IT STUNS ANY CREATURE CLOSE BY.");
+ toastIt('MARKET SQUARE')}
 const room=()=>R[S.rx+','+S.ry];
 const say=s=>{const l=wrap(s,36);for(let i=0;i<l.length;i+=3)msgQ.push(l.slice(i,i+3))};
 const toastIt=s=>{toast=s;toastT=2};
@@ -420,7 +420,7 @@ function startScroll(dx,dy){scroll={dx,dy,t:0,from:S.rx+','+S.ry};S.rx+=dx;S.ry+
 function endScroll(){scroll=null;S.scene='play';spawn();S.entry={x:S.x,y:S.y};toastIt(room().n);S.bump=null}
 function bump(h){const key=h.c+','+h.r;if(S.bump===key)return;S.bump=key;
  if(h.ch==='G'){if(S.hasKey){S.gate=true;SFX.gate();say('THE KEY TURNS. THE OLD GATE CREAKS OPEN.')}else{SFX.blip();say("A LOCKED GATE. THERE MUST BE A KEY SOMEWHERE IN THE VALLEY.")}}
- else if(h.ch==='D'){if(S.picks>=NPICK){S.scene='end';S.t=0;SFX.win()}else{SFX.blip();say('THE STAGE DOOR IS SHUT. YOU HAVE '+S.picks+' OF '+NPICK+' PICKS. FIND THEM ALL FIRST!')}}
+ else if(h.ch==='D'){if(S.picks>=NPICK){S.scene='end';S.t=0;SFX.win()}else{SFX.blip();say('THE CASTLE DOOR IS SHUT. YOU HAVE '+S.picks+' OF '+NPICK+' SEALS. FIND THEM ALL FIRST!')}}
  else if(h.ch==='S'){SFX.blip();say(room().s)}}
 function movePlayer(dx,dy,input){const strict=!input;
  if(dx){const h=pHit(S.x+dx,S.y,strict);if(!h)S.x+=dx;else{if(input)bump(h);if(input&&!dy){for(let o=1;o<=7;o++){let done=0;for(const sg of[1,-1]){if(!pHit(S.x+dx,S.y+o*sg,1)&&!pHit(S.x,S.y+sg,strict)){S.y+=sg*Math.min(Math.abs(dx),1);done=1;break}}if(done)break}}}}
@@ -461,8 +461,8 @@ function update(dt){S.t+=dt;if(toastT>0)toastT-=dt;
  if(S.bump){const[c,r]=S.bump.split(',').map(Number);const b=pBox();if(!(b.l-2<(c+1)*16&&c*16<b.l+b.w+2&&b.t-2<(r+1)*16&&r*16<b.t+b.h+2))S.bump=null}
  /* items */
  const rm=room(),key=S.rx+','+S.ry,b=pBox();
- if(rm.p&&!S.got[key]&&overlap(b,{l:rm.p[0]*16+3,t:rm.p[1]*16+3,w:10,h:10})){S.got[key]=1;S.picks++;S.hp=Math.min(S.max,S.hp+1);SFX.pick();toastIt('PICK '+S.picks+'/'+NPICK);
-  if(S.picks===NPICK)say('THAT IS ALL FIVE PICKS! HEAD TO THE OLD HALL, EAST OF MAIN STREET, AND KNOCK ON THE STAGE DOOR.')}
+ if(rm.p&&!S.got[key]&&overlap(b,{l:rm.p[0]*16+3,t:rm.p[1]*16+3,w:10,h:10})){S.got[key]=1;S.picks++;S.hp=Math.min(S.max,S.hp+1);SFX.pick();toastIt('SEAL '+S.picks+'/'+NPICK);
+  if(S.picks===NPICK)say('THAT IS ALL FIVE SEALS! HEAD TO THE CASTLE HALL, EAST OF MARKET SQUARE, AND KNOCK ON THE GREAT DOOR.')}
  if(rm.k&&!S.keyGot&&overlap(b,{l:rm.k[0]*16+3,t:rm.k[1]*16+3,w:10,h:10})){S.keyGot=S.hasKey=true;SFX.pick();say('FOUND AN OLD GATE KEY! THERE WAS A LOCKED GATE UP BY THE FALLS.')}
  updEnts(dt);
  if(S.scene!=='play')return;
@@ -496,22 +496,22 @@ function drawTitle(){fill('1',0,0,160,144);
  cx.fillStyle=PAL['2'];cx.beginPath();cx.moveTo(0,70);[[18,52],[34,58],[52,40],[72,50],[92,34],[112,46],[132,38],[160,56],[160,96],[0,96]].forEach(p=>cx.lineTo(p[0],p[1]));cx.fill();
  for(let x=0;x<160;x+=16)cx.drawImage(TL.T,x,84);
  fill('2',0,100,160,44);for(let x=0;x<160;x++){if((x+(S.t*12|0))%10<4)fill('1',x,113,1,1);if((x+(S.t*8|0))%14<3)fill('0',x,124,1,1)}
- fill('3',0,0,160,30);ctxt('PICKS OF THE',4,'a',2);ctxt('VALLEY',17,'0',2);
+ fill('3',0,0,160,30);ctxt('KNIGHT OF THE',4,'a',2);ctxt('VALLEY',17,'0',2);
  cx.save();cx.translate(64,50);cx.scale(2,2);cx.drawImage(SP.d[((S.t*2)|0)%2],0,0);cx.restore();
  [[30,60],[118,66],[40,40]].forEach(([x,y],i)=>cx.drawImage(SP.note,x+Math.round(Math.sin(S.t*2+i)*2),y));
  fill('3',0,100,160,11);ctxt('A BELLINGEN VALLEY ADVENTURE',103,'0');if((S.t*2|0)%2)ctxt('TAP OR PRESS A TO START',116,'0');
- ctxt('ARROWS/WASD  -  SPACE/Z TO STRUM',132,'1')}
-function drawOver(){fill('3',0,0,160,144);ctxt('OUT OF TUNE!',44,'r',2);ctxt('THE CRITTERS GOT THE BEST OF YOU.',70,'0');ctxt('PICKS FOUND: '+S.picks+'/'+NPICK,82,'1');if(S.t>.6&&(S.t*2|0)%2)ctxt('PRESS A TO TRY AGAIN',108,'a')}
+ ctxt('ARROWS/WASD  -  SPACE/Z TO SLASH',132,'1')}
+function drawOver(){fill('3',0,0,160,144);ctxt('DEFEATED!',44,'r',2);ctxt('THE CREATURES GOT THE BEST OF YOU.',70,'0');ctxt('SEALS FOUND: '+S.picks+'/'+NPICK,82,'1');if(S.t>.6&&(S.t*2|0)%2)ctxt('PRESS A TO TRY AGAIN',108,'a')}
 function drawEnd(){const t=S.t;fill('3',0,0,160,144);
  fill('2',0,0,24,100);fill('2',136,0,24,100);for(let x=3;x<24;x+=6){fill('1',x,0,1,100);fill('1',157-x,0,1,100)}fill('r',0,0,160,8);
  cx.fillStyle='rgba(227,239,196,0.18)';cx.beginPath();cx.moveTo(70,0);cx.lineTo(90,0);cx.lineTo(112,96);cx.lineTo(48,96);cx.fill();
  fill('a',0,96,160,4);fill('2',0,100,160,10);
- cx.save();cx.translate(64,64);cx.scale(2,2);cx.drawImage(SP.d[(t*4|0)%2],0,(t*4|0)%2?-1:0);cx.restore();const gy=(t*4|0)%2?-2:0;fill('2',80,80+gy,10,2);fill('3',89,78+gy,3,5);fill('a',66,84+gy,14,7);fill('a',68,82+gy,10,11);fill('3',71,86+gy,3,3);fill('3',67,90+gy,1,1);
+ cx.save();cx.translate(64,64);cx.scale(2,2);cx.drawImage(SP.d[(t*4|0)%2],0,(t*4|0)%2?-1:0);cx.restore();const gy=(t*4|0)%2?-2:0;fill('m',80,76+gy,3,14);fill('3',75,90+gy,13,2);fill('3',80,92+gy,3,6);fill('a',80,98+gy,3,1);
  drawParts();
  for(let i=0;i<12;i++){const x=i*14-2,j=((t*5+i*1.7)|0)%3===0?-3:0;fill('1',x,124+j,12,14);fill('1',x+2,116+j,8,9);if(i%3===0){fill('1',x-1,108+j-((t*3+i)|0)%2*2,2,9)}}
  fill('1',0,134,160,10);
- ctxt('GIG NIGHT AT THE OLD HALL',12,'0');
- if(t>1.5)ctxt('ALL '+NPICK+' PICKS FOUND!',22,'a');
+ ctxt('FEAST NIGHT AT THE CASTLE HALL',12,'0');
+ if(t>1.5)ctxt('ALL '+NPICK+' SEALS FOUND!',22,'a');
  if(t>2.5){const m=S.time|0;ctxt('TIME '+(m/60|0)+':'+String(m%60).padStart(2,'0'),32,'1')}
  if(t>3)ctxt('THANKS FOR PLAYING!',42,'0');if(t>3&&(t*2|0)%2)ctxt('PRESS A',52,'a')}
 function draw(){cx.imageSmoothingEnabled=false;

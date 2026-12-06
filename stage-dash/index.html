@@ -159,7 +159,7 @@
   function freshState() {
     player = {
       jumpOffset: 0, vy: 0, ducking: false,
-      scaleX: 1, scaleY: 1, animPhase: 0
+      scaleX: 1, scaleY: 1, animPhase: 0, strideTimer: 0
     };
     obstacles = [];
     pickups = [];
@@ -275,6 +275,17 @@
       });
     }
   }
+  function spawnDust(x, y, color, n) {
+    for (var i = 0; i < n; i++) {
+      particles.push({
+        x: x + (Math.random() - 0.5) * 10, y: y,
+        vx: (Math.random() - 0.5) * 40 - 30,
+        vy: -Math.random() * 30 - 10,
+        life: 0.25, maxLife: 0.25,
+        color: color, size: 2 + Math.random() * 2
+      });
+    }
+  }
 
   // ---------- collision ----------
   function overlap(ax, aTop, aBottom, ax2, bx, bTop, bBottom, bx2) {
@@ -305,8 +316,13 @@
         player.vy = 0;
         player.scaleX = 1.22; player.scaleY = 0.78;
       }
-    } else {
+    } else if (!player.ducking) {
       player.animPhase += dt * (speed / 70);
+      player.strideTimer -= dt;
+      if (player.strideTimer <= 0) {
+        player.strideTimer = (Math.PI * 70) / speed;
+        spawnDust(W * 0.16, groundY - 2, "#6b5584", 3);
+      }
     }
     player.scaleX += (1 - player.scaleX) * Math.min(1, dt * 10);
     player.scaleY += (1 - player.scaleY) * Math.min(1, dt * 10);
@@ -486,31 +502,62 @@
     ctx.restore();
   }
 
+  function drawLimb(px, py, angle, len, w, color, shoeColor) {
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.rotate(angle);
+    ctx.fillStyle = color;
+    ctx.fillRect(-w / 2, 0, w, len);
+    if (shoeColor) {
+      ctx.fillStyle = shoeColor;
+      ctx.fillRect(-w * 0.65, len - w * 0.4, w * 1.3, w * 0.45);
+    }
+    ctx.restore();
+  }
+
   function drawPlayer() {
     var x = W * 0.16;
     var footY = groundY - player.jumpOffset;
     var height = player.ducking ? duckH : standH;
-
-    ctx.save();
-    ctx.translate(x, footY);
-    ctx.scale(player.scaleX, player.scaleY);
-
-    var legSwing = (player.jumpOffset <= 0.5 && !player.ducking) ? Math.sin(player.animPhase) * height * 0.22 : 0;
     var bodyH = height * 0.62;
     var headR = height * 0.22;
+    var hipY = -bodyH * 0.55;
+    var legLen = bodyH * 0.55;
+    var legW = height * 0.13;
+    var shoulderY = -bodyH;
+    var armLen = bodyH * 0.48;
+    var armW = height * 0.085;
 
-    // legs
-    ctx.fillStyle = "#2b2b38";
-    ctx.fillRect(-height * 0.16, -bodyH * 0.55 + legSwing, height * 0.13, bodyH * 0.55);
-    ctx.fillRect(height * 0.04, -bodyH * 0.55 - legSwing, height * 0.13, bodyH * 0.55);
+    var airborne = player.jumpOffset > 0.5;
+    var legBack, legFront, armBack, armFront, bob;
+    if (player.ducking) {
+      legBack = 0.2; legFront = -0.12; armBack = 0.5; armFront = -0.4; bob = 0;
+    } else if (airborne) {
+      legBack = -0.45; legFront = 0.6; armBack = -0.5; armFront = 0.55; bob = 0;
+    } else {
+      var ph = player.animPhase;
+      legBack = Math.sin(ph) * 0.55;
+      legFront = Math.sin(ph + Math.PI) * 0.55;
+      armBack = -legBack * 0.75;
+      armFront = -legFront * 0.75;
+      bob = Math.abs(Math.sin(ph)) * height * 0.025;
+    }
+
+    ctx.save();
+    ctx.translate(x, footY - bob);
+    ctx.scale(player.scaleX, player.scaleY);
+
+    // back leg + back arm (farther from viewer)
+    drawLimb(-headR * 0.1, hipY, legBack, legLen, legW, "#242030", "#17141c");
+    drawLimb(headR * 0.1, shoulderY + bodyH * 0.1, armBack, armLen, armW, "#6a2650", "#e8b48a");
 
     // torso (leather jacket)
     ctx.fillStyle = "#7a2e5a";
     ctx.fillRect(-height * 0.2, -bodyH, height * 0.4, bodyH * 0.62);
 
-    // guitar
+    // guitar (slung on back)
     ctx.save();
-    ctx.translate(height * 0.14, -bodyH * 0.55);
+    ctx.translate(-height * 0.1, -bodyH * 0.55);
     ctx.rotate(0.5);
     ctx.fillStyle = "#c1452b";
     ctx.beginPath();
@@ -519,6 +566,10 @@
     ctx.fillStyle = "#3a2318";
     ctx.fillRect(-height * 0.03, -height * 0.5, height * 0.06, height * 0.42);
     ctx.restore();
+
+    // front leg + front arm (nearer the viewer)
+    drawLimb(headR * 0.1, hipY, legFront, legLen, legW, "#2b2b38", "#1c1a22");
+    drawLimb(-headR * 0.1, shoulderY + bodyH * 0.1, armFront, armLen, armW, "#8a3560", "#e8b48a");
 
     // head
     var headY = -bodyH - headR * 0.9;

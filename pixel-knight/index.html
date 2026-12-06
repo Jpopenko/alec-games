@@ -105,24 +105,41 @@ var HEAD_DOWN=[{x:3,y:0,w:6,h:2,c:C_HAIR},{x:4,y:2,w:4,h:2,c:C_SKIN},
 var HEAD_UP=[{x:3,y:0,w:6,h:4,c:C_HAIR}];
 var HEAD_LEFT=[{x:3,y:0,w:6,h:2,c:C_HAIR},{x:4,y:2,w:4,h:2,c:C_SKIN},
   {x:4,y:3,w:1,h:1,c:C_OUTLINE}];
-var BODY=[
+var TORSO_ARMS=[
   {x:2,y:4,w:8,h:5,c:C_TUNIC},
   {x:2,y:9,w:8,h:1,c:C_TUNIC_DARK},
   {x:0,y:4,w:2,h:4,c:C_TUNIC},
   {x:0,y:8,w:2,h:1,c:C_SKIN},
   {x:10,y:4,w:2,h:4,c:C_TUNIC},
-  {x:10,y:8,w:2,h:1,c:C_SKIN},
-  {x:3,y:10,w:3,h:4,c:C_PANTS},
-  {x:6,y:10,w:3,h:4,c:C_PANTS},
-  {x:3,y:14,w:3,h:2,c:C_BOOT},
-  {x:6,y:14,w:3,h:2,c:C_BOOT}
+  {x:10,y:8,w:2,h:1,c:C_SKIN}
 ];
-function combine(a,b){ return a.concat(b); }
-var spriteDown=buildSprite(PW,PH,combine(HEAD_DOWN,BODY),PSCALE);
-var spriteUp=buildSprite(PW,PH,combine(HEAD_UP,BODY),PSCALE);
-var spriteLeft=buildSprite(PW,PH,combine(HEAD_LEFT,BODY),PSCALE);
-var spriteRight=mirrorSprite(spriteLeft);
-var PLAYER_SPRITES={down:spriteDown, up:spriteUp, left:spriteLeft, right:spriteRight};
+// three-frame walk cycle: A = left leg planted/forward, N = neutral pass, B = right leg planted/forward
+var LEGS_A=[
+  {x:2,y:10,w:3,h:4,c:C_PANTS},{x:2,y:14,w:3,h:2,c:C_BOOT},
+  {x:7,y:9,w:3,h:3,c:C_PANTS},{x:7,y:12,w:3,h:2,c:C_BOOT}
+];
+var LEGS_N=[
+  {x:3,y:10,w:3,h:4,c:C_PANTS},{x:6,y:10,w:3,h:4,c:C_PANTS},
+  {x:3,y:14,w:3,h:2,c:C_BOOT},{x:6,y:14,w:3,h:2,c:C_BOOT}
+];
+var LEGS_B=[
+  {x:7,y:10,w:3,h:4,c:C_PANTS},{x:7,y:14,w:3,h:2,c:C_BOOT},
+  {x:2,y:9,w:3,h:3,c:C_PANTS},{x:2,y:12,w:3,h:2,c:C_BOOT}
+];
+function combine3(a,b,c){ return a.concat(b).concat(c); }
+function buildWalkFrames(head){
+  return [
+    buildSprite(PW,PH,combine3(head,TORSO_ARMS,LEGS_A),PSCALE),
+    buildSprite(PW,PH,combine3(head,TORSO_ARMS,LEGS_N),PSCALE),
+    buildSprite(PW,PH,combine3(head,TORSO_ARMS,LEGS_B),PSCALE)
+  ];
+}
+var framesDown=buildWalkFrames(HEAD_DOWN);
+var framesUp=buildWalkFrames(HEAD_UP);
+var framesLeft=buildWalkFrames(HEAD_LEFT);
+var framesRight=framesLeft.map(mirrorSprite);
+var PLAYER_SPRITES={down:framesDown, up:framesUp, left:framesLeft, right:framesRight};
+var WALK_SEQ=[0,1,2,1], WALK_FPS=8;
 
 var SW=14, SH=10, SSCALE=3;
 var S_BODY='#4ade80', S_DARK='#1f9d57', S_LIGHT='#a7f3c8', S_OUTLINE='#163d23';
@@ -589,7 +606,9 @@ function drawSwordSwing(px,py){
 
 function drawPlayer(p){
   var dir=spriteForFacing(p.attackTimer>0?p.attackFacing:p.facingAngle);
-  var sprite=PLAYER_SPRITES[dir];
+  var frames=PLAYER_SPRITES[dir];
+  var frameIdx=p.walking?WALK_SEQ[Math.floor(p.walkTime*WALK_FPS)%4]:1;
+  var sprite=frames[frameIdx];
   var bobY=p.walking?Math.sin(p.walkTime*10)*2:0;
   var blink=p.invuln>0 && Math.floor(p.invuln*10)%2===0;
   var squash=0;

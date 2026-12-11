@@ -72,8 +72,10 @@ function toRad(d){ return d*Math.PI/180; }
 function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
 
 // ---------- sprite building ----------
-var C_HAIR='#5b3a21', C_SKIN='#f2c49b', C_OUTLINE='#241a12', C_TUNIC='#3f9b4e',
-    C_TUNIC_DARK='#2c7a3c', C_PANTS='#4a3826', C_BOOT='#2b2118';
+var C_HAIR='#6b4226', C_SKIN='#f2c49b', C_OUTLINE='#241a12', C_HOOD='#3f8f5a',
+    C_EYE='#3ad6c4', C_TUNIC='#8a5a34', C_TUNIC_DARK='#5c3a1e', C_SLEEVE='#f2efe6',
+    C_PANTS='#767c88', C_BOOT='#4a2f1c',
+    C_SWORD_BLADE='#cfd8e3', C_SWORD_TIP='#3b5bdb', C_SWORD_GUARD='#caa23a', C_SWORD_HILT='#6b4226';
 
 function buildSprite(w,h,blocks,scale){
   var cvs=document.createElement('canvas'); cvs.width=w*scale; cvs.height=h*scale;
@@ -100,18 +102,26 @@ function whiteVersion(src){
 }
 
 var PW=12, PH=16, PSCALE=3;
-var HEAD_DOWN=[{x:3,y:0,w:6,h:2,c:C_HAIR},{x:4,y:2,w:4,h:2,c:C_SKIN},
-  {x:4,y:3,w:1,h:1,c:C_OUTLINE},{x:7,y:3,w:1,h:1,c:C_OUTLINE}];
-var HEAD_UP=[{x:3,y:0,w:6,h:4,c:C_HAIR}];
-var HEAD_LEFT=[{x:3,y:0,w:6,h:2,c:C_HAIR},{x:4,y:2,w:4,h:2,c:C_SKIN},
-  {x:4,y:3,w:1,h:1,c:C_OUTLINE}];
+var HEAD_DOWN=[{x:3,y:0,w:6,h:2,c:C_HOOD},{x:4,y:2,w:4,h:2,c:C_SKIN},
+  {x:4,y:2,w:1,h:1,c:C_HAIR},{x:7,y:2,w:1,h:1,c:C_HAIR},
+  {x:4,y:3,w:1,h:1,c:C_EYE},{x:7,y:3,w:1,h:1,c:C_EYE}];
+var HEAD_UP=[{x:3,y:0,w:6,h:4,c:C_HOOD}];
+var HEAD_LEFT=[{x:3,y:0,w:6,h:2,c:C_HOOD},{x:4,y:2,w:4,h:2,c:C_SKIN},
+  {x:4,y:2,w:1,h:1,c:C_HAIR},{x:4,y:3,w:1,h:1,c:C_EYE}];
 var TORSO_ARMS=[
   {x:2,y:4,w:8,h:5,c:C_TUNIC},
   {x:2,y:9,w:8,h:1,c:C_TUNIC_DARK},
-  {x:0,y:4,w:2,h:4,c:C_TUNIC},
+  {x:2,y:4,w:2,h:1,c:C_HOOD},
+  {x:8,y:4,w:2,h:1,c:C_HOOD},
+  {x:0,y:4,w:2,h:4,c:C_SLEEVE},
   {x:0,y:8,w:2,h:1,c:C_SKIN},
-  {x:10,y:4,w:2,h:4,c:C_TUNIC},
-  {x:10,y:8,w:2,h:1,c:C_SKIN}
+  {x:10,y:4,w:2,h:4,c:C_SLEEVE},
+  {x:10,y:8,w:2,h:1,c:C_SKIN},
+  {x:10,y:0,w:1,h:2,c:C_SWORD_TIP},
+  {x:9,y:2,w:1,h:2,c:C_SWORD_BLADE},
+  {x:8,y:4,w:1,h:2,c:C_SWORD_BLADE},
+  {x:7,y:6,w:2,h:1,c:C_SWORD_GUARD},
+  {x:7,y:7,w:1,h:3,c:C_SWORD_HILT}
 ];
 // three-frame walk cycle: A = left leg planted/forward, N = neutral pass, B = right leg planted/forward
 var LEGS_A=[
